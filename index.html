@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AC1</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .container {
+            max-width: 1500px;
+            /* margin: 1rem 2rem; */
+            padding: 1rem 2rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+        }
+        h2{
+            font-family: Comic Sans MS;
+        }
+    </style>
+</head>
+
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+    
+    <h1 class="text-center mt-2">Game Development - III</h1>
+    <div class="container mt3">
+        <p>
+            Let me ask you one thing. When you open a game, do you go ahead and play, or does something else come first?
+            <br><br>Most games don’t just throw the player into the action right away but rather begin by greeting the player and gradually introducing them to pressing a button or a key to begin playing. After that, it's game on! The player plays, scores points, and competes for a victory.
+<br><br>What happens if the player loses?
+<br><br>The game does not close down; rather, it allows the player an opportunity to restart and attempt it again!
+<br><br>This structured flow is achieved using a <b>game state!</b>
+        </p>
+        <h2 style="text-align: center;color: rgb(239, 83, 63);"><u>Game State</u></h2>
+        <p>
+            A <b>game state</b> determines what’s happening at a given moment in the game. It decides players’ actions, what they see on the screen, and how the game responds.
+            <br><br>Mostly all games have 3 main states: <b>Start, Play</b>, and <b>End</b>, and our <b>Fruit Ninja</b> game will have them too! 
+            <br><br>Let’s discuss what will happen in each state:
+            
+        </p>
+        <ul style="font-size: 1.4rem;">
+            <li>
+                <b>Start State:</b> In the start state, we will show a start screen and pause for the player to press Enter to begin.
+            </li>
+            <li>
+                <b>Play State:</b> In the play state, the fruits appear, the player cuts them, the score goes up, and if they touch a bomb, the lives are reduced.
+            </li>
+            <li>
+                <b>End State:</b> In the end state, we will display a ‘Game Over’ screen and give the player an option to restart the game.
+            </li>
+        </ul>
+        <p>
+            <br>Let’s implement the game state in our Fruit Ninja Game step by step.
+            <br><br> Let’s open the code from the previous class.
+            
+            
+            
+            
+            
+            <br><br><b>Step 1: Tracking the Game State</b>
+            <br> We need a variable that will serve as a reference for deciding what should be displayed on the screen at any given time so that we can know which state of the game we are in.
+            <br><br> We'll create a variable called <b>game_state</b> and set it to <b>‘start’</b>. This way, the game knows it should show a start screen instead of jumping into action.
+            <br><img style="min-width: 240px;" width="30%" src="./images/Image_1.png" alt="">
+            <br><br>Will this automatically make our game behave differently in each state?
+            <br><br>No, just storing the game state isn’t enough. The game needs to respond based on the state it is in.
+            <br><br>To make the game <b>behave differently in each state</b>, we need to <b>handle each state separately</b> inside our game loop.
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            <br><br> <b>Step 2: Handling Different Game States</b>
+            <br>We’ll do this using an <b>if-elif-else block</b>. For now, we’ll just set up the structure of the if-elif-else block and add <b>pass</b> inside each block.
+            <br><img style="min-width: 240px;" width="50%" src="./images/Image_2.png" alt="">
+            
+            <br><br>Now, we have a solid structure for our game.
+            <br><br><b>Step 3: Implementing the Start State</b>
+            <br>For the start screen, we need an image that tells the player to press Enter to begin. 
+            <br><br>We have an image, <b>welcome_bg.png</b> inside our <b>assets</b> folder that we will use as startscreen.
+            <br><img style="min-width: 240px;" width="45%" src="./images/Image_3.png" alt="">
+            <br><br>Let’s go ahead and load this image and store it in the variable <b> welcome_bg</b> at the top of our script. Remember, <b>images should always be loaded once at the beginning to keep our game efficient.</b>
+            
+            
+            <br><img style="min-width: 240px;" width="50%" src="./images/Image_4.png" alt="">
+            
+            
+            <br><br>Now that we’ve loaded the image, let’s display it when the game is in the <b>'start'</b> state by removing pass and adding screen.blit(welcome_bg,(0,0)).
+            <br><img style="min-width: 240px;" width="45%" src="./images/Image_5.png" alt="">
+            <br><br>Now, we need to check if the player presses the <b>Enter</b> key, and if they do, we will update <b>game_state</b> to <b>‘play’</b>.
+            <br><br>When a key is pressed in Pygame, it generates an event of type <b>pygame.KEYDOWN</b>. We can check for this event in our loop to find out when keys are being pressed.
+            <br><br>But we don’t want to change the game state on any key press. We specifically want to check the <b>Enter</b> key press only. For that, we check if <b>event.key</b> is <b>pygame.K_RETURN</b>. 
+            <br><br><b>pygame.K_Return</b> represents <b>Enter</b> key.
+            <br><br>Let’s write the code for this!
+            
+            <br><img style="min-width: 240px;" width="60%" src="./images/Image_6.png" alt="">
+            
+            
+            <br><br>We need to make sure that the <b>game_state changes to play</b> only when the game is in the <b>‘start’</b> state.
+            <br><br>Let’s add a condition to ensure that the game state changes to <b>'play'</b> only when the player presses the <b>Enter</b> key in the <b>'start'</b> state.
+            <br><img style="min-width: 240px;" width="60%" src="./images/Image_7.png" alt="">
+            
+            
+            <br><br>If we don’t check that the game is in the <b>'start'</b> state before changing it to <b>'play, '</b> the game state might change at the wrong time, causing unexpected behavior.
+            <br><br>Now, whenever the Enter key is pressed, the game will transition from the <b>'start'</b> to <b>'play'</b> state.
+            
+            <br><br><b>Step 4: Moving Gameplay Code Inside the Play State</b>
+            <br>Currently, our game is not fully utilizing game states. Although we have established game_state, our gameplay code is still continuously running.
+            <br><br>This is not what we want! To fix this, we’ll move all the gameplay-related code inside <b>elif game_state == "play":</b>
+            <br><br>We will remove <b>pass</b> from <b>elif game_state== ‘play’</b> block.
+            <br><br>First, let's look at <b>screen.blit(bg, (0,0))</b>. This updates the background image. But wait! This is the gameplay background, so it makes sense to display it only when the game is being played. Right now, it's outside and runs for all states, which is unnecessary. Instead, we should move it inside the 'play' state so that it only appears during gameplay.
+            <br><img style="min-width: 240px;" width="60%" src="./images/Image_8.png" alt="">
+            
+            
+            
+            <br><br>Next, we have our event loop, which checks does two things:
+             
+        </p>
+        <ul style="font-size: 1.4rem;">
+            <li>Closes the game if the user closes the window.</li>
+            <li>Checks if Enter key is pressed in the start state, and if it is pressed, it transitions <b>game_state</b> to <b>play</b>.</li>
+        </ul>
+        <p>
+            These checks should always be available so we will keep them outside of our if-elif-else blocks.
+            <br><img style="min-width: 240px;" width="60%" src="./images/Image_9.png" alt="">
+
+            <br><br>Now let’s talk about fruit spawning. Do we want fruits to keep appearing when we’re on the start screen? No! We only want to spawn fruits while playing. So, we should move this part inside the 'play' state.
+            <br><img style="min-width: 240px;" width="60%" src="./images/Image_10.png" alt="">
+            
+            <br><br>After that, we have the code that removes fruits that go off-screen. But again, this should only happen during gameplay, so we’ll move it inside the 'play' state.
+            
+            <br><img style="min-width: 240px;" width="60%" src="./images/Image_11.png" alt="">
+            <br><br>Next, we loop through all objects, move them, and draw them. Again, this should only happen when the game is being played.
+            
+            <br><img style="min-width: 240px;" width="60%" src="./images/Image_12.png" alt="">
+            <br><br>Finally, we have pygame.display.update(), which refreshes the screen. Unlike fruit spawning and movement, this should always run, no matter what state we’re in, whether it’s the start screen, gameplay, or game over. Since we want the screen to refresh in all cases, we should keep this outside the if-elif-else blocks.
+            <br><img style="min-width: 240px;" width="60%" src="./images/Image_13.png" alt="">
+            <br><br>Now that we have structured the code, let’s run the code and check the output.
+            
+            
+            
+            <br><br><b>Output:</b>
+            <br><img style="min-width: 240px;" width="45%" src="./images/Image_14.gif" alt="">
+            
+            <br><br>Now it's time for you to implement the same at your end!
+             
+        </p>
+    </div>
+
+        <!-- Modals -->
+        
+        
+        
+
+     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
